@@ -8,7 +8,7 @@ namespace Patient.Repository
         Task<Patien> Add(Patien patient);
         Task<Patien> Update(Patien patient);
         Task<bool> Delete(Patien patient);
-        Task<List<Patien>> GetPatients(Patien patient);
+        Task<List<Patien>> GetPatients();
         Task <Patien> GetPatientById(int id);
     }
     public class PatientRepostiory : IPatientRepostiory
@@ -20,7 +20,7 @@ namespace Patient.Repository
         }
 
 
-        public async Task<List<Patien>> GetPatients(Patien patient)
+        public async Task<List<Patien>> GetPatients()
         {
             return await _context.Patients.ToListAsync();
         }

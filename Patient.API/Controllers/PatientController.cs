@@ -26,7 +26,7 @@ namespace Patient.API.Controllers
         [HttpGet]
         public async Task<IActionResult> GetPatients()
         {
-            var result = await _patientService.GetPatients(null);
+            var result = await _patientService.GetPatients();
             return Ok(result);
         }
 

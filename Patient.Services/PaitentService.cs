@@ -10,7 +10,7 @@ namespace Patient.Services
          Task<Patien> Add(PatientDto patient);
         Task<Patien> Update(int id, PatientDto patient);
         Task<bool> Delete(int id);
-        Task<List<Patien>> GetPatients(Patien patient);
+        Task<List<Patien>> GetPatients();
         Task<Patien> GetPatientById(int id);
     
     }
@@ -25,7 +25,9 @@ namespace Patient.Services
         {
             var newPatient = new Patien
             {
-                Name = patient.Name
+                Name = patient.Name,
+                Email = patient.Email,
+                PhoneNumber = patient.PhoneNumber
             };
             return await _patientRepository.Add(newPatient);
         }
@@ -41,9 +43,9 @@ namespace Patient.Services
             return await _patientRepository.Delete(patient);
         }
 
-        public async Task<List<Patien>> GetPatients(Patien patient)
+        public async Task<List<Patien>> GetPatients()
         {
-            return await _patientRepository.GetPatients(patient);
+            return await _patientRepository.GetPatients();
         }
 
         public async Task<Patien> Update(int id, PatientDto patient)
@@ -54,6 +56,8 @@ namespace Patient.Services
                 return null;
             }
             existingPatient.Name = patient.Name;
+            existingPatient.Email = patient.Email;
+            existingPatient.PhoneNumber = patient.PhoneNumber;
             return await _patientRepository.Update(existingPatient);
         }
         public async Task<Patien> GetPatientById(int id)
