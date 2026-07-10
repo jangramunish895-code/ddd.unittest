@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Patient.API/Patient.API.csproj" />
+  <Project Path="Patient.Domain/Patient.Domain.csproj" />
+  <Project Path="Patient.Repository/Patient.Repository.csproj" />
+  <Project Path="Patient.Services/Patient.Services.csproj" />
+  <Project Path="Patient.Test/Patient.Test.csproj" />
+</Solution>
